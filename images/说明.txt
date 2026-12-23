@@ -1,0 +1,12 @@
+把你自己喜欢的角色图片放到这个 images 文件夹里，并改成下面的文件名，网页就会自动使用它们作为背景。
+
+需要的文件名：
+- bg-home.jpg      首页背景（木之本樱）
+- bg-intro.jpg     个人介绍页背景（小可）
+- bg-works.jpg     项目作品页背景（李莓铃）
+- bg-contact.jpg   联系方式页背景（大道寺知世）
+
+图片格式支持 jpg / png 等，如果改成 png，请同步把 index.html 里对应的
+url("images/bg-xxx.jpg") 改成 url("images/bg-xxx.png")。
+
+如果某个文件不存在，网页会自动使用内置的渐变主题背景，不影响正常浏览。

@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生活工具箱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Long+Cang&family=Liu+Jian+Mao+Cao&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --line:#e5e9f2; --text:#1f2937; --muted:#8a94a6;
+  --primary:#4f6ef7; --primary-dark:#3a56d4; --accent:#22b8a8; --danger:#e5534b;
+  --radius:14px; --shadow:0 6px 24px rgba(30,41,59,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text); display:flex; min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:15px;color:var(--text)}
+
+/* 侧边栏 */
+.sidebar{
+  width:236px;flex:0 0 236px;background:var(--card);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.logo{padding:22px 20px 14px;font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--primary);display:inline-block}
+.nav{padding:4px 12px 20px;display:flex;flex-direction:column;gap:2px}
+.nav button{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+  font-size:14.5px;color:var(--muted);text-align:left;transition:.15s;
+}
+.nav button:hover{background:#f0f3fb;color:var(--text)}
+.nav button.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(79,110,247,.35)}
+.nav button .ic{font-size:18px;width:22px;text-align:center}
+.sidebar-foot{padding:14px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:auto}
+
+/* 主区 */
+.main{flex:1;padding:26px 30px 60px;min-width:0}
+.tool-head{margin-bottom:18px}
+.tool-head h1{font-size:24px;font-weight:700}
+.tool-head p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.hint{color:var(--muted);font-size:12.5px;line-height:1.6}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{
+  background:var(--primary);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;transition:.15s;
+}
+.btn:hover{background:var(--primary-dark)}
+.btn.ghost{background:#eef1f8;color:var(--text)}
+.btn.ghost:hover{background:#e3e8f4}
+.btn.danger{background:#fdecea;color:var(--danger)}
+.btn.danger:hover{background:#f9d9d6}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.input,select.input,textarea.input{
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;outline:none;transition:.15s;
+}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,110,247,.12)}
+
+/* 计算器 */
+.calc{max-width:330px;margin:0 auto}
+.calc-screen{background:#111827;color:#fff;border-radius:14px;padding:18px 16px;margin-bottom:14px;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;word-break:break-all}
+.calc-expr{font-size:15px;color:#9ca3af;min-height:20px;width:100%;text-align:right}
+.calc-result{font-size:32px;font-weight:700;width:100%;text-align:right}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.calc-grid button{
+  background:#eef1f8;border-radius:11px;padding:14px 0;font-size:19px;transition:.12s;color:var(--text);
+}
+.calc-grid button:hover{background:#e2e7f3}
+.calc-grid button.op{background:#dbe3ff;color:var(--primary-dark)}
+.calc-grid button.eq{background:var(--primary);color:#fff}
+.calc-grid button.eq:hover{background:var(--primary-dark)}
+.calc-grid button.fn{background:#fde9e7;color:var(--danger)}
+
+/* 日历 */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-head .title{font-size:17px;font-weight:700}
+.cal-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal-table th{padding:8px 0;color:var(--muted);font-weight:500;font-size:13px}
+.cal-table td{height:46px;text-align:center;vertical-align:middle;font-size:14px;border-radius:10px}
+.cal-table td.other{color:#c2c9d6}
+.cal-table td.today{background:var(--primary);color:#fff;font-weight:700}
+
+/* 天气 */
+.weather-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.weather-city{font-size:18px;font-weight:700}
+.weather-now{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.weather-now .temp{font-size:52px;font-weight:700;line-height:1}
+.weather-now .meta{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14px}
+.weather-now .bigicon{font-size:56px}
+.forecast{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.forecast .day{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.forecast .day .ic{font-size:26px}
+.forecast .day .nm{font-size:13px;color:var(--muted)}
+.forecast .day .hi{font-weight:700;font-size:14px}
+.forecast .day .lo{font-size:13px;color:var(--muted)}
+.preset{background:#eef1f8;border-radius:20px;padding:5px 13px;font-size:13px;color:var(--text)}
+.preset:hover{background:#e2e7f3}
+
+/* 课表 */
+.tt-wrap{overflow-x:auto}
+.tt-table{border-collapse:collapse;width:100%;min-width:620px}
+.tt-table th,.tt-table td{border:1px solid var(--line);padding:0}
+.tt-table th{background:#f7f9fd;font-size:13px;font-weight:600;padding:8px 6px;text-align:center}
+.tt-table .period{font-size:12px;color:var(--muted);text-align:center;width:92px;padding:6px}
+.tt-table .period b{display:block;color:var(--text);font-size:13px}
+.tt-table .cell{height:52px;font-size:12.5px;text-align:center;cursor:pointer;transition:.12s;line-height:1.35;vertical-align:middle;padding:4px}
+.tt-table .cell:hover{background:#eef2ff}
+.tt-table .cell.has{background:#eef2ff}
+
+/* 备忘录 */
+.memo-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.memo-item{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.memo-item textarea{flex:1;background:transparent;border:none;outline:none;resize:vertical;font-size:14.5px;line-height:1.6;min-height:44px}
+.memo-item .meta{font-size:11.5px;color:var(--muted);margin-top:6px}
+.memo-item .acts{display:flex;flex-direction:column;gap:6px}
+
+/* 卷尺 */
+.ruler-box{overflow:hidden}
+.ruler-tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ruler-canvas-wrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#rulerCanvas{display:block;width:100%;height:180px}
+.measure-area{position:relative;height:120px;background:#fafbfe;border:1px dashed var(--line);border-radius:12px;margin-top:14px;cursor:crosshair}
+.measure-line{position:absolute;height:2px;background:var(--accent);top:50%;transform:translateY(-50%)}
+.measure-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.measure-label{position:absolute;background:var(--accent);color:#fff;font-size:12px;padding:2px 8px;border-radius:8px;transform:translate(-50%,-140%);white-space:nowrap}
+
+/* 辈分 */
+.kin-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:42px;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.kin-chip{background:var(--primary);color:#fff;padding:5px 12px;border-radius:20px;font-size:14px}
+.kin-arrow{color:var(--muted)}
+.kin-result{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:4px}
+.kin-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.kin-grid button{background:#eef1f8;border-radius:10px;padding:11px 0;font-size:14px}
+.kin-grid button:hover{background:#dbe3ff}
+.kin-presets{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 文案 */
+.copy-item{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.copy-item .txt{font-size:15px;line-height:1.7}
+.copy-item .tag{font-size:11px;color:var(--muted);background:#eef1f8;padding:2px 8px;border-radius:8px;white-space:nowrap}
+
+/* 字体 */
+.font-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
+.font-preview{font-size:24px;flex:1;min-width:200px}
+.font-meta{font-size:12.5px;color:var(--muted)}
+.link{color:var(--primary);text-decoration:none;font-weight:600}
+.link:hover{text-decoration:underline}
+
+/* 倒计时 */
+.cd-item{display:flex;align-items:center;gap:14px;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:13px 15px;flex-wrap:wrap}
+.cd-time{font-variant-numeric:tabular-nums;font-size:18px;font-weight:700}
+.stopwatch{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;padding:14px 0}
+
+/* 弹窗 */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:420px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modal-head h3{font-size:16px}
+.modal-close{font-size:22px;color:var(--muted);line-height:1}
+.hidden{display:none !important}
+
+/* 移动端 */
+@media(max-width:760px){
+  body{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line)}
+  .logo{padding:14px 16px 8px}
+  .nav{flex-direction:row;overflow-x:auto;padding:6px 10px 12px}
+  .nav button{white-space:nowrap;padding:8px 12px;font-size:13.5px}
+  .sidebar-foot{display:none}
+  .main{padding:18px 14px 60px}
+  .kin-grid{grid-template-columns:repeat(5,1fr)}
+  .calc{max-width:100%}
+}
+
+/* 科学计算器 */
+.calc-toggle{display:flex;justify-content:flex-end;margin-bottom:9px}
+.calc-toggle button{background:#eef1f8;border-radius:8px;padding:5px 12px;font-size:13px;color:var(--text)}
+.sci-grid{grid-template-columns:repeat(6,1fr)!important;margin-bottom:9px}
+.sci-grid button{font-size:15px;padding:10px 0}
+
+/* 日历节日与待办 */
+.cal-table td{height:60px;position:relative}
+.cal-table td .holiday{display:block;font-size:10px;color:#e5534b;line-height:1.15;margin-top:2px}
+.cal-table td.today .holiday{color:#fff}
+.cal-table td .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#4f6ef7;margin-top:2px}
+.cal-table td.sel{box-shadow:inset 0 0 0 2px #4f6ef7;background:#eef2ff}
+.cal-todo{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.cal-todo .t-title{font-size:15px;font-weight:700;margin-bottom:8px}
+.todo-item{display:flex;gap:8px;align-items:center;background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.todo-item .tt{flex:1;font-size:14px}
+
+/* 文件转换 */
+#convIn,#convOut{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:13px}
+
+/* 2048 */
+.g2048-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#bbada0;border-radius:12px;padding:8px}
+.g2048-cell{height:72px;border-radius:8px;background:#cdc1b4;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#776e65}
+.g2048-cell.v2{background:#eee4da}.g2048-cell.v4{background:#ede0c8}
+.g2048-cell.v8{background:#f2b179;color:#fff}.g2048-cell.v16{background:#f59563;color:#fff}
+.g2048-cell.v32{background:#f67c5f;color:#fff}.g2048-cell.v64{background:#f65e3b;color:#fff}
+.g2048-cell.v128{background:#edcf72;color:#fff}.g2048-cell.v256{background:#edcc61;color:#fff}
+.g2048-cell.v512{background:#edc850;color:#fff}.g2048-cell.v1024{background:#edc53f;color:#fff}
+.g2048-cell.v2048{background:#edc22e;color:#fff}
+
+/* 扫雷 */
+.mine-board{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;background:#c8c8c8;border:1px solid #999;border-radius:8px;padding:4px;max-width:360px;margin:0 auto}
+.mine-cell{height:32px;border-radius:3px;background:#e0e0e0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;cursor:pointer;user-select:none}
+.mine-cell.open{background:#f5f5f5;cursor:default}
+.mine-cell.bomb{background:#f8d7da}
+.mine-cell.flag{color:#d33}
+.mine-cell.n1{color:#1b5bd8}.mine-cell.n2{color:#178a3b}.mine-cell.n3{color:#d84a4a}.mine-cell.n4{color:#5b2d8b}
+.mine-cell.n5{color:#8b4513}.mine-cell.n6{color:#0e8a8a}.mine-cell.n7{color:#111}.mine-cell.n8{color:#777}
+
+/* 贪吃蛇 */
+.snake-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.snake-canvas{background:#111827;border-radius:12px;width:100%;max-width:340px;height:auto}
+.snake-pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:6px}
+.snake-pad button{background:#eef1f8;border-radius:10px;font-size:18px;color:var(--text)}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="dot"></span>生活工具箱</div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sidebar-foot">数据保存在本地浏览器中<br>天气功能需联网使用</div>
+</aside>
+<main class="main" id="main"></main>
+
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modalTitle">编辑</h3><button class="modal-close" id="modalClose">×</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ============ 基础工具 ============ */
+function $(id){return document.getElementById(id);}
+function store(key,val){try{localStorage.setItem('lifebox_'+key,JSON.stringify(val));}catch(e){}}
+function load(key,def){try{var v=localStorage.getItem('lifebox_'+key);return v===null?def:JSON.parse(v);}catch(e){return def;}}
+function el(html){var d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtNum(n){if(!isFinite(n))return '—';return Math.round(n*100)/100;}
+
+function openModal(title,bodyHtml){
+  $('modalTitle').textContent=title;
+  $('modalBody').innerHTML=bodyHtml;
+  $('modalOverlay').classList.remove('hidden');
+}
+function closeModal(){$('modalOverlay').classList.add('hidden');}
+$('modalClose').addEventListener('click',closeModal);
+$('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function copyText(text,btn){
+  function done(){if(btn){var old=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=old;},1200);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+/* ============ 应用框架 ============ */
+var appTimers=[];
+function clearTimers(){appTimers.forEach(function(t){clearInterval(t);});appTimers=[];}
+function addTimer(id){appTimers.push(id);}
+var activeToolId='calculator';
+
+var TOOLS=[
+  {id:'calculator',name:'计算器',icon:'🧮',desc:'基础与科学计算：函数、幂、开方、阶乘等。',render:renderCalculator,init:initCalculator},
+  {id:'calendar',name:'日历',icon:'📅',desc:'查看日历与重要节日，并添加每日待办。',render:renderCalendar,init:initCalendar},
+  {id:'convert',name:'文件转换',icon:'🔄',desc:'文本与数据互转：Base64、URL、JSON、CSV、大小写、时间戳等。',render:renderConvert,init:initConvert},
+  {id:'timetable',name:'课表',icon:'📚',desc:'点击格子填写课程与地点，自动保存到本地。',render:renderTimetable,init:initTimetable},
+  {id:'memo',name:'备忘录',icon:'📝',desc:'随手记录待办与灵感，内容自动保存。',render:renderMemo,init:initMemo},
+  {id:'ruler',name:'卷尺',icon:'📏',desc:'屏幕直尺与测量工具，可校准后对照实物使用。',render:renderRuler,init:initRuler},
+  {id:'kinship',name:'辈分计算器',icon:'👨‍👩‍👧',desc:'按“父亲、哥哥……”一步步选关系，算出对应称谓。',render:renderKinship,init:initKinship},
+  {id:'copy',name:'文案查找',icon:'✍️',desc:'按分类或关键词查找句子，一键复制。',render:renderCopy,init:initCopy},
+  {id:'font',name:'字体下载',icon:'🔤',desc:'可商用的免费中文字体预览与下载渠道。',render:renderFont,init:initFont},
+  {id:'unit',name:'单位换算',icon:'⚖️',desc:'长度、重量、温度、面积、体积、速度换算。',render:renderUnit,init:initUnit},
+  {id:'countdown',name:'倒计时',icon:'⏱️',desc:'重要日子倒计时与秒表计时。',render:renderCountdown,init:initCountdown},
+  {id:'bmi',name:'BMI指数',icon:'💪',desc:'根据身高体重计算身体质量指数。',render:renderBmi,init:initBmi},
+  {id:'lucky',name:'抽签随机',icon:'🎲',desc:'随机数、抛硬币，帮你做个轻松决定。',render:renderLucky,init:initLucky},
+  {id:'snake',name:'贪吃蛇',icon:'🐍',desc:'经典贪吃蛇小游戏，方向键或按钮控制。',render:renderSnake,init:initSnake},
+  {id:'game2048',name:'2048',icon:'🎮',desc:'合并数字方块，拼出 2048。',render:render2048,init:init2048},
+  {id:'minesweeper',name:'扫雷',icon:'💣',desc:'翻开安全格，避开地雷。',render:renderMine,init:initMine}
+];
+
+function buildNav(){
+  var nav=$('nav');nav.innerHTML='';
+  TOOLS.forEach(function(t){
+    var b=document.createElement('button');
+    b.dataset.id=t.id;
+    b.innerHTML='<span class="ic">'+t.icon+'</span>'+t.name;
+    b.addEventListener('click',function(){openTool(t.id);});
+    nav.appendChild(b);
+  });
+}
+
+function openTool(id){
+  clearTimers();
+  window.__calcPress=null;
+  var t=TOOLS.find(function(x){return x.id===id;})||TOOLS[0];
+  activeToolId=t.id;
+  var main=$('main');
+  main.innerHTML='<div class="tool-head"><h1>'+t.icon+' '+t.name+'</h1><p>'+t.desc+'</p></div><div id="toolBody"></div>';
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.dataset.id===id);});
+  $('toolBody').innerHTML=t.render();
+  t.init();
+}
+
+/* ============ 计算器 ============ */
+function renderCalculator(){
+  return '<div class="card calc">'+
+    '<div class="calc-screen"><div class="calc-expr" id="calcExpr"></div><div class="calc-result" id="calcResult">0</div></div>'+
+    '<div class="calc-toggle"><button id="calcSciBtn">科学 ▸</button></div>'+
+    '<div class="calc-grid sci-grid hidden" id="sciGrid">'+
+      '<button data-k="sin(">sin</button><button data-k="cos(">cos</button><button data-k="tan(">tan</button><button data-k="log(">log</button><button data-k="ln(">ln</button><button data-k="sqrt(">√</button>'+
+      '<button data-k="3.141592653589793">π</button><button data-k="2.718281828459045">e</button><button data-k="^2">x²</button><button data-k="^3">x³</button><button data-k="^(-1)">1/x</button><button data-k="!">x!</button>'+
+    '</div>'+
+    '<div class="calc-grid">'+
+      '<button class="fn" data-k="C">C</button><button class="fn" data-k="⌫">⌫</button><button class="fn" data-k="(">(</button><button class="fn" data-k=")">)</button>'+
+      '<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="÷">÷</button>'+
+      '<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="×">×</button>'+
+      '<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="-">−</button>'+
+      '<button data-k="0">0</button><button data-k=".">.</button><button class="fn" data-k="√">√</button><button class="op" data-k="+">+</button>'+
+      '<button data-k="^">xʸ</button><button class="fn" data-k="%">%</button><button class="eq" data-k="=">=</button><button data-k="00">00</button>'+
+    '</div><p class="hint" style="margin-top:10px">说明：三角函数按角度计算；log 为常用对数，ln 为自然对数；x! 为阶乘，1/x 为倒数。</p></div>';
+}
+function calcEvaluate(expr){
+  expr=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/√/g,'R');
+  var i=0;
+  function peek(){return expr[i];}
+  function parseExpr(){var v=parseTerm();while(peek()==='+'||peek()==='-'){var op=expr[i++];var r=parseTerm();v=op==='+'?v+r:v-r;}return v;}
+  function parseTerm(){var v=parsePower();while(peek()==='*'||peek()==='/'){var op=expr[i++];var r=parsePower();if(op==='*')v=v*r;else v=v/r;}return v;}
+  function parsePower(){var v=parseFactor();if(peek()==='^'){i++;return Math.pow(v,parsePower());}return v;}
+  function parseFactor(){
+    if(peek()==='-'){i++;return -parseFactor();}
+    if(peek()==='+'){i++;return parseFactor();}
+    if(peek()==='R'){i++;return Math.sqrt(parseFactor());}
+    var v;
+    if(peek()==='('){i++;v=parseExpr();if(peek()===')')i++;}
+    else if(/[a-zA-Z]/.test(peek()||'')){
+      var w='';while(i<expr.length&&/[a-zA-Z]/.test(expr[i]))w+=expr[i++];
+      if(peek()!=='(')throw new Error('表达式有误');
+      i++;var a=parseExpr();if(peek()===')')i++;
+      switch(w.toLowerCase()){
+        case 'sin':v=Math.sin(a*Math.PI/180);break;
+        case 'cos':v=Math.cos(a*Math.PI/180);break;
+        case 'tan':v=Math.tan(a*Math.PI/180);break;
+        case 'log':v=Math.log10(a);break;
+        case 'ln':v=Math.log(a);break;
+        case 'sqrt':v=Math.sqrt(a);break;
+        default:throw new Error('未知函数');
+      }
+    }else{
+      var start=i;
+      while(i<expr.length&&/[0-9.]/.test(expr[i]))i++;
+      if(start===i)throw new Error('表达式有误');
+      v=parseFloat(expr.slice(start,i));
+    }
+    while(peek()==='!'){
+      i++;
+      if(v<0||Math.floor(v)!==v||v>170)throw new Error('阶乘参数无效');
+      var f=1;for(var n=2;n<=v;n++)f*=n;v=f;
+    }
+    return v;
+  }
+  var v=parseExpr();
+  if(i<expr.length)throw new Error('表达式有误');
+  if(!isFinite(v))throw new Error('无法计算');
+  return v;
+}
+function initCalculator(){
+  var expr='',result='0',justEq=false;
+  function refresh(){
+    $('calcExpr').textContent=expr.replace(/×/g,'×').replace(/÷/g,'÷').replace(/−/g,'−')||' ';
+    $('calcResult').textContent=result;
+  }
+  function press(k){
+    if(k==='C'){expr='';result='0';justEq=false;}
+    else if(k==='⌫'){expr=expr.slice(0,-1);if(justEq){result='0';justEq=false;}}
+    else if(k==='='){
+      if(!expr)return;
+      try{result=String(fmtNum(calcEvaluate(expr)));}catch(e){result='错误';}
+      justEq=true;
+    }
+    else if(k==='√'){
+      try{var v=calcEvaluate(expr||result);result=String(fmtNum(Math.sqrt(v)));expr='';justEq=true;}catch(e){result='错误';}
+    }
+    else if(k==='%'){
+      if(justEq){expr=result;}else{expr=expr+'/100';}
+      try{result=String(fmtNum(calcEvaluate(expr)));}catch(e){result='错误';}
+      justEq=true;
+    }
+    else{
+      var startsWithOp=/^[+\-×÷^]/.test(k)||k==='!'||k==='^(-1)';
+      if(justEq&&/[0-9.]/.test(k)){expr='';result='0';justEq=false;}
+      else if(justEq&&startsWithOp){expr=result;justEq=false;}
+      else if(justEq){expr='';justEq=false;}
+      expr+=k;justEq=false;
+    }
+    refresh();
+  }
+  document.querySelectorAll('.calc-grid button').forEach(function(b){
+    b.addEventListener('click',function(){press(b.dataset.k);});
+  });
+  $('calcSciBtn').addEventListener('click',function(){
+    var g=$('sciGrid');
+    g.classList.toggle('hidden');
+    this.textContent=g.classList.contains('hidden')?'科学 ▸':'科学 ▾';
+  });
+  window.__calcPress=press;
+  refresh();
+}
+
+/* ============ 日历 ============ */
+var calState={y:new Date().getFullYear(),m:new Date().getMonth()};
+var HOLIDAYS={
+  '01-01':'元旦','02-14':'情人节','03-08':'妇女节','03-12':'植树节','05-01':'劳动节','05-04':'青年节','06-01':'儿童节','09-10':'教师节','10-01':'国庆节','12-24':'平安夜','12-25':'圣诞节',
+  '2026-02-17':'春节','2026-04-05':'清明节','2026-06-19':'端午节','2026-09-25':'中秋节',
+  '2027-02-06':'春节','2027-04-05':'清明节','2027-06-09':'端午节','2027-09-15':'中秋节'
+};
+function renderCalendar(){
+  return '<div class="card"><div class="cal-head">'+
+    '<button class="btn ghost sm" id="calPrev">‹ 上月</button>'+
+    '<span class="title" id="calTitle"></span>'+
+    '<button class="btn ghost sm" id="calNext">下月 ›</button>'+
+    '</div><table class="cal-table"><thead><tr>'+
+    ['一','二','三','四','五','六','日'].map(function(d){return '<th>'+d+'</th>';}).join('')+
+    '</tr></thead><tbody id="calBody"></tbody></table>'+
+    '<div class="cal-todo">'+
+      '<div class="t-title" id="calSelTitle"></div>'+
+      '<div class="row" style="margin-bottom:10px">'+
+        '<input class="input" id="todoInput" placeholder="添加这一天的待办，回车或点添加" style="flex:1">'+
+        '<button class="btn sm" id="todoAdd">添加</button>'+
+      '</div>'+
+      '<div id="todoList"></div>'+
+    '</div></div>';
+}
+function initCalendar(){
+  var todos=load('cal_todos',{});
+  var sel={y:new Date().getFullYear(),m:new Date().getMonth(),d:new Date().getDate()};
+  function pad(n){return (n<10?'0':'')+n;}
+  function key(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
+  function holidayOf(y,m,d){return HOLIDAYS[y+'-'+pad(m+1)+'-'+pad(d)]||HOLIDAYS[pad(m+1)+'-'+pad(d)]||'';}
+  function save(){store('cal_todos',todos);}
+  function draw(){
+    var y=calState.y,m=calState.m;
+    $('calTitle').textContent=y+' 年 '+(m+1)+' 月';
+    var first=new Date(y,m,1);
+    var startOffset=(first.getDay()+6)%7;
+    var days=new Date(y,m+1,0).getDate();
+    var today=new Date();
+    var html='';var cells=[];
+    for(var k=0;k<startOffset;k++){cells.push({d:null});}
+    for(var d=1;d<=days;d++){cells.push({d:d});}
+    while(cells.length%7!==0){cells.push({d:null});}
+    for(var r=0;r<cells.length/7;r++){
+      html+='<tr>';
+      for(var c=0;c<7;c++){
+        var cell=cells[r*7+c];
+        if(cell.d===null){html+='<td></td>';continue;}
+        var isToday=(cell.d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear());
+        var isSel=(cell.d===sel.d&&m===sel.m&&y===sel.y);
+        var h=holidayOf(y,m,cell.d);
+        var kk=key(y,m,cell.d);
+        var hasTodo=todos[kk]&&todos[kk].length>0;
+        var cls=[];
+        if(isToday)cls.push('today');
+        if(isSel)cls.push('sel');
+        html+='<td class="'+cls.join(' ')+'" data-d="'+cell.d+'">'+cell.d+(h?'<span class="holiday">'+h+'</span>':'')+(hasTodo?'<span class="dot"></span>':'')+'</td>';
+      }
+      html+='</tr>';
+    }
+    $('calBody').innerHTML=html;
+    drawTodo();
+  }
+  function drawTodo(){
+    var kk=key(sel.y,sel.m,sel.d);
+    var h=holidayOf(sel.y,sel.m,sel.d);
+    $('calSelTitle').textContent=sel.y+' 年 '+(sel.m+1)+' 月 '+sel.d+' 日'+(h?' · '+h:'')+' 的待办';
+    var list=$('todoList');list.innerHTML='';
+    var arr=todos[kk]||[];
+    if(!arr.length){list.innerHTML='<p class="hint">这一天还没有待办。</p>';}
+    arr.forEach(function(t,i){
+      var item=el('<div class="todo-item"><span class="tt">'+esc(t)+'</span><button class="btn danger sm" data-i="'+i+'">删除</button></div>');
+      item.querySelector('button').addEventListener('click',function(){
+        todos[kk].splice(+this.dataset.i,1);
+        if(!todos[kk].length)delete todos[kk];
+        save();draw();
+      });
+      list.appendChild(item);
+    });
+  }
+  function addTodo(){
+    var v=$('todoInput').value.trim();
+    if(!v)return;
+    var kk=key(sel.y,sel.m,sel.d);
+    if(!todos[kk])todos[kk]=[];
+    todos[kk].push(v);
+    save();$('todoInput').value='';draw();
+  }
+  $('calPrev').addEventListener('click',function(){calState.m--;if(calState.m<0){calState.m=11;calState.y--;}draw();});
+  $('calNext').addEventListener('click',function(){calState.m++;if(calState.m>11){calState.m=0;calState.y++;}draw();});
+  $('calBody').addEventListener('click',function(e){
+    var td=e.target.closest('td[data-d]');
+    if(td){sel={y:calState.y,m:calState.m,d:+td.dataset.d};draw();}
+  });
+  $('todoAdd').addEventListener('click',addTodo);
+  $('todoInput').addEventListener('keydown',function(e){if(e.key==='Enter')addTodo();});
+  draw();
+}
+
+/* ============ 天气 ============ */
+var WCODES={0:['☀️','晴朗'],1:['🌤️','大致晴朗'],2:['⛅','局部多云'],3:['☁️','阴天'],45:['🌫️','雾'],48:['🌫️','雾凇'],51:['🌦️','小毛毛雨'],53:['🌦️','毛毛雨'],55:['🌧️','大毛毛雨'],56:['🌧️','冻毛毛雨'],57:['🌧️','冻毛毛雨'],61:['🌦️','小雨'],63:['🌧️','中雨'],65:['🌧️','大雨'],66:['🌧️','冻雨'],67:['🌧️','冻雨'],71:['🌨️','小雪'],73:['🌨️','中雪'],75:['❄️','大雪'],77:['🌨️','雪粒'],80:['🌦️','阵雨'],81:['🌧️','阵雨'],82:['⛈️','强阵雨'],85:['🌨️','阵雪'],86:['🌨️','阵雪'],95:['⛈️','雷雨'],96:['⛈️','雷雨伴冰雹'],99:['⛈️','雷雨伴冰雹']};
+function wInfo(code){return WCODES[code]||['🌡️','未知'];}
+function renderWeather(){
+  return '<div class="card">'+
+    '<div class="weather-top">'+
+      '<input class="input" id="wxSearch" placeholder="输入城市名，如：北京、上海、成都" style="flex:1;min-width:180px">'+
+      '<button class="btn" id="wxGo">查询</button>'+
+      '<button class="btn ghost" id="wxLoc">定位我的位置</button>'+
+    '</div>'+
+    '<div class="row" style="margin-bottom:16px">'+
+      ['北京','上海','广州','深圳','成都','杭州','西安'].map(function(c){return '<button class="preset" data-city="'+c+'">'+c+'</button>';}).join('')+
+    '</div>'+
+    '<div id="wxResult"><p class="hint">输入城市名或点击上方城市开始查询。</p></div>'+
+  '</div>';
+}
+function weatherCodeMap(c){var w=wInfo(c);return w;}
+function initWeather(){
+  var search=$('wxSearch');
+  function go(){
+    var city=search.value.trim();
+    if(!city){alert('请先输入城市名');return;}
+    fetchCity(city);
+  }
+  $('wxGo').addEventListener('click',go);
+  search.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  document.querySelectorAll('.preset').forEach(function(b){
+    b.addEventListener('click',function(){search.value=b.dataset.city;go();});
+  });
+  $('wxLoc').addEventListener('click',function(){
+    if(!navigator.geolocation){alert('浏览器不支持定位');return;}
+    $('wxResult').innerHTML='<p class="hint">正在定位……</p>';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      getWeather(pos.coords.latitude,pos.coords.longitude,'当前位置');
+    },function(){alert('定位失败，请手动输入城市名');});
+  });
+  search.value='北京';go();
+}
+function fetchCity(city){
+  $('wxResult').innerHTML='<p class="hint">正在搜索城市……</p>';
+  fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=5&language=zh&format=json')
+    .then(function(r){return r.json();})
+    .then(function(data){
+      if(!data.results||!data.results.length){$('wxResult').innerHTML='<p class="hint">没有找到该城市，换个名称试试。</p>';return;}
+      var r=data.results[0];
+      getWeather(r.latitude,r.longitude,(r.name||city)+(r.admin1?' · '+r.admin1:''));
+    })
+    .catch(function(){$('wxResult').innerHTML='<p class="hint">网络请求失败，请检查网络后重试。</p>';});
+}
+function getWeather(lat,lon,label){
+  $('wxResult').innerHTML='<p class="hint">正在获取天气……</p>';
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m'+
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7';
+  fetch(url).then(function(r){return r.json();}).then(function(data){
+    var cur=data.current;var w=wInfo(cur.weather_code);
+    var html='<div class="weather-city">📍 '+esc(label)+'</div>'+
+      '<div class="weather-now">'+
+        '<div class="bigicon">'+w[0]+'</div>'+
+        '<div class="temp">'+Math.round(cur.temperature_2m)+'°</div>'+
+        '<div class="meta">'+
+          '<span>'+w[1]+'</span>'+
+          '<span>体感 '+Math.round(cur.apparent_temperature)+'°</span>'+
+          '<span>湿度 '+cur.relative_humidity_2m+'%</span>'+
+          '<span>风速 '+cur.wind_speed_10m+' km/h</span>'+
+        '</div>'+
+      '</div><div class="forecast">';
+    data.daily.time.forEach(function(day,i){
+      var dw=wInfo(data.daily.weather_code[i]);
+      var d=new Date(day);var wd=['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+      html+='<div class="day"><div class="nm">'+wd+'</div><div class="ic">'+dw[0]+'</div>'+
+        '<div class="hi">'+Math.round(data.daily.temperature_2m_max[i])+'°</div>'+
+        '<div class="lo">'+Math.round(data.daily.temperature_2m_min[i])+'°</div></div>';
+    });
+    html+='</div><p class="hint" style="margin-top:12px">数据来源：Open-Meteo 免费天气服务。</p>';
+    $('wxResult').innerHTML=html;
+  }).catch(function(){$('wxResult').innerHTML='<p class="hint">天气数据获取失败，请检查网络后重试。</p>';});
+}
+
+/* ============ 课表 ============ */
+var PERIODS=[
+  ['第1节','08:00-08:45'],['第2节','08:55-09:40'],['第3节','10:00-10:45'],['第4节','10:55-11:40'],
+  ['第5节','14:00-14:45'],['第6节','14:55-15:40'],['第7节','16:00-16:45'],['第8节','16:55-17:40']
+];
+var DAYS=['周一','周二','周三','周四','周五','周六','周日'];
+function renderTimetable(){
+  var th='<th></th>'+DAYS.map(function(d){return '<th>'+d+'</th>';}).join('');
+  var rows='';
+  PERIODS.forEach(function(p,ri){
+    rows+='<tr><td class="period"><b>'+p[0]+'</b>'+p[1]+'</td>';
+    DAYS.forEach(function(d,ci){
+      rows+='<td class="cell" data-r="'+ri+'" data-c="'+ci+'"></td>';
+    });
+    rows+='</tr>';
+  });
+  return '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px">'+
+    '<span class="hint">点击空白格子填写课程，内容自动保存在本地。</span>'+
+    '<button class="btn danger sm" id="ttClear">清空课表</button></div>'+
+    '<div class="tt-wrap"><table class="tt-table"><thead><tr>'+th+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+}
+function initTimetable(){
+  var cells=load('timetable',{});
+  function draw(){
+    document.querySelectorAll('.tt-table .cell').forEach(function(td){
+      var key=td.dataset.r+'-'+td.dataset.c;
+      var val=cells[key]||'';
+      td.textContent=val;
+      td.classList.toggle('has',!!val);
+    });
+  }
+  document.querySelectorAll('.tt-table .cell').forEach(function(td){
+    td.addEventListener('click',function(){
+      var key=td.dataset.r+'-'+td.dataset.c;
+      openModal('编辑课程', '<textarea id="ttEdit" class="input" rows="3" style="width:100%;resize:vertical">'+
+        (cells[key]||'').replace(/</g,'&lt;')+'</textarea>'+
+        '<div class="hint" style="margin:6px 0 12px">格式如：数学\n第三教学楼 302</div>'+
+        '<div class="row" style="justify-content:flex-end"><button class="btn ghost sm" id="ttDel">清空这一格</button><button class="btn sm" id="ttSave">保存</button></div>');
+      $('ttSave').addEventListener('click',function(){
+        cells[key]=$('ttEdit').value.trim();store('timetable',cells);closeModal();draw();
+      });
+      $('ttDel').addEventListener('click',function(){delete cells[key];store('timetable',cells);closeModal();draw();});
+    });
+  });
+  $('ttClear').addEventListener('click',function(){
+    if(confirm('确定清空整张课表吗？')){store('timetable',{});cells={};draw();}
+  });
+  draw();
+}
+
+/* ============ 备忘录 ============ */
+function renderMemo(){
+  return '<div class="card"><div class="row">'+
+    '<input class="input" id="memoInput" placeholder="写点什么，回车添加……" style="flex:1">'+
+    '<button class="btn" id="memoAdd">添加</button></div>'+
+    '<div class="memo-list" id="memoList"></div></div>';
+}
+function initMemo(){
+  var notes=load('memo',[]);
+  function save(){store('memo',notes);}
+  function draw(){
+    var list=$('memoList');list.innerHTML='';
+    if(!notes.length){list.innerHTML='<p class="hint">还没有记录，先写一条吧。</p>';return;}
+    notes.slice().reverse().forEach(function(n){
+      var item=el('<div class="memo-item" data-id="'+n.id+'">'+
+        '<div style="flex:1"><textarea>'+n.text.replace(/</g,'&lt;')+'</textarea>'+
+        '<div class="meta">'+n.ts+'</div></div>'+
+        '<div class="acts"><button class="btn ghost sm" data-act="copy">复制</button>'+
+        '<button class="btn danger sm" data-act="del">删除</button></div></div>');
+      item.querySelector('textarea').addEventListener('change',function(){
+        var id=+item.dataset.id;var nn=notes.find(function(x){return x.id===id;});
+        if(nn){nn.text=this.value;save();}
+      });
+      item.querySelector('[data-act="copy"]').addEventListener('click',function(){
+        var nn=notes.find(function(x){return x.id===+item.dataset.id;});copyText(nn.text,this);
+      });
+      item.querySelector('[data-act="del"]').addEventListener('click',function(){
+        notes=notes.filter(function(x){return x.id!==+item.dataset.id;});save();draw();
+      });
+      list.appendChild(item);
+    });
+  }
+  function add(){
+    var v=$('memoInput').value.trim();
+    if(!v)return;
+    notes.push({id:Date.now(),text:v,ts:new Date().toLocaleString()});
+    save();$('memoInput').value='';draw();
+  }
+  $('memoAdd').addEventListener('click',add);
+  $('memoInput').addEventListener('keydown',function(e){if(e.key==='Enter')add();});
+  draw();
+}
+
+/* ============ 卷尺 ============ */
+function renderRuler(){
+  return '<div class="card ruler-box">'+
+    '<div class="ruler-tools">'+
+      '<label class="hint">单位</label>'+
+      '<select class="input" id="rulerUnit"><option value="cm">厘米 cm</option><option value="in">英寸 inch</option></select>'+
+      '<label class="hint">每厘米像素（校准）</label>'+
+      '<input class="input" type="number" id="rulerCal" value="37.8" step="0.1" style="width:110px">'+
+      '<button class="btn ghost sm" id="rulerReset">恢复默认</button>'+
+    '</div>'+
+    '<div class="ruler-canvas-wrap"><canvas id="rulerCanvas"></canvas></div>'+
+    '<p class="hint" style="margin-top:8px">校准方法：拿一把真实尺子贴在屏幕上，调整上面的像素数，直到屏幕刻度与真尺子对齐。</p>'+
+    '<div class="measure-area" id="measureArea"></div>'+
+    '<p class="hint" style="margin-top:8px">在虚线框内按住并拖动，可以测量两点距离。</p>'+
+  '</div>';
+}
+function initRuler(){
+  var px=load('rulerPx',37.8);
+  $('rulerCal').value=px;
+  function drawRuler(){
+    var canvas=$('rulerCanvas');
+    var dpr=window.devicePixelRatio||1;
+    var w=canvas.clientWidth,h=canvas.clientHeight;
+    canvas.width=Math.max(1,Math.round(w*dpr));
+    canvas.height=Math.max(1,Math.round(h*dpr));
+    var ctx=canvas.getContext('2d');
+    ctx.scale(dpr,dpr);
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+    var unit=$('rulerUnit').value==='in'?'in':'cm';
+    var pxPerUnit=unit==='cm'?px:px*2.54;
+    ctx.fillStyle='#fff';
+    var top=70;
+    ctx.fillStyle='#f3e8c8';ctx.fillRect(0,top-8,w,58);
+    ctx.strokeStyle='#c9a86a';
+    for(var x=0;x<=w;x++){
+      var u=x/pxPerUnit;
+      var isMajor=Math.abs(u-Math.round(u))<0.01;
+      var isMid=Math.abs(u*10-Math.round(u*10))<0.01;
+      var y1=top+(isMajor?0:isMid?14:24);
+      ctx.beginPath();ctx.moveTo(x+0.5,top);ctx.lineTo(x+0.5,y1);ctx.stroke();
+      if(isMajor){
+        ctx.fillStyle='#5b4636';ctx.font='13px "Noto Sans SC",sans-serif';
+        ctx.fillText(String(Math.round(u)),x+4,top+34);
+        ctx.fillStyle='#c9a86a';
+      }
+    }
+  }
+  function savePx(){px=parseFloat($('rulerCal').value)||37.8;store('rulerPx',px);drawRuler();}
+  $('rulerCal').addEventListener('change',savePx);
+  $('rulerReset').addEventListener('click',function(){$('rulerCal').value='37.8';savePx();});
+  $('rulerUnit').addEventListener('change',drawRuler);
+  window.addEventListener('resize',drawRuler);
+  drawRuler();
+  // 测量
+  var area=$('measureArea');
+  var dragging=false,startX=0,line=null,label=null;
+  function unitLabel(){return $('rulerUnit').value==='in'?'in':'cm';}
+  function px2unit(d){var pxPerUnit=unitLabel()==='cm'?px:px*2.54;return d/pxPerUnit;}
+  function begin(e){
+    dragging=true;startX=e.touches?e.touches[0].clientX:e.clientX;
+    var rect=area.getBoundingClientRect();
+    var sx=startX-rect.left;
+    area.innerHTML='';
+    line=el('<div class="measure-line" style="left:'+sx+'px;width:0"></div>');
+    label=el('<div class="measure-label" style="left:'+sx+'px">0</div>');
+    var d1=el('<div class="measure-dot" style="left:'+sx+'px;top:50%"></div>');
+    var d2=el('<div class="measure-dot" style="left:'+sx+'px;top:50%"></div>');
+    area.appendChild(line);area.appendChild(d1);area.appendChild(d2);area.appendChild(label);
+  }
+  function move(e){
+    if(!dragging)return;
+    e.preventDefault();
+    var cx=(e.touches?e.touches[0].clientX:e.clientX);
+    var rect=area.getBoundingClientRect();
+    var sx=startX-rect.left,cx2=cx-rect.left;
+    var left=Math.min(sx,cx2),w=Math.abs(cx2-sx);
+    line.style.left=left+'px';line.style.width=w+'px';
+    label.style.left=(left+w/2)+'px';
+    label.textContent=fmtNum(px2unit(w))+' '+unitLabel();
+  }
+  function end(){dragging=false;}
+  area.addEventListener('mousedown',begin);
+  window.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  area.addEventListener('touchstart',begin,{passive:false});
+  area.addEventListener('touchmove',move,{passive:false});
+  area.addEventListener('touchend',end);
+}
+
+/* ============ 辈分计算器 ============ */
+var KIN={
+  'f':['父亲','爸爸'],'m':['母亲','妈妈'],'b':['哥哥','兄'],'s':['弟弟','弟'],'z':['姐姐','姐'],'j':['妹妹','妹'],
+  'h':['丈夫','老公'],'w':['妻子','老婆'],'d':['儿子'],'n':['女儿'],
+  'ff':['祖父','爷爷'],'fm':['祖母','奶奶'],'mf':['外祖父','外公'],'mm':['外祖母','外婆'],
+  'fb':['伯父','伯伯'],'fs':['叔父','叔叔'],'fz':['姑母','姑姑'],'fj':['姑母','姑姑'],
+  'mb':['舅父','舅舅'],'ms':['舅父','舅舅'],'mz':['姨母','姨妈'],'mj':['姨母','姨妈'],
+  'fbw':['伯母','伯妈'],'fsw':['婶母','婶婶'],'fzh':['姑父','姑丈'],'fjh':['姑父','姑丈'],
+  'mbw':['舅母','舅妈'],'msw':['舅母','舅妈'],'mzh':['姨父','姨丈'],'mjh':['姨父','姨丈'],
+  'bd':['侄子','哥哥的儿子'],'sd':['侄子','弟弟的儿子'],'zd':['外甥','姐姐的儿子'],'jd':['外甥','妹妹的儿子'],
+  'bn':['侄女','哥哥的女儿'],'sn':['侄女','弟弟的女儿'],'zn':['外甥女','姐姐的女儿'],'jn':['外甥女','妹妹的女儿'],
+  'bw':['嫂子','哥哥的妻子'],'sw':['弟媳','弟弟的妻子'],'zh':['姐夫','姐姐的丈夫'],'jh':['妹夫','妹妹的丈夫'],
+  'fbd':['堂兄弟','伯父/叔父的儿子'],'fsd':['堂兄弟','伯父/叔父的儿子'],'fzd':['表兄弟','姑母的儿子'],'fjd':['表兄弟','姑母的儿子'],
+  'mbd':['表兄弟','舅父的儿子'],'msd':['表兄弟','舅父的儿子'],'mzd':['表兄弟','姨母的儿子'],'mjd':['表兄弟','姨母的儿子'],
+  'fbn':['堂姐妹','伯父/叔父的女儿'],'fsn':['堂姐妹','伯父/叔父的女儿'],'fzn':['表姐妹','姑母的女儿'],'fjn':['表姐妹','姑母的女儿'],
+  'mbn':['表姐妹','舅父的女儿'],'msn':['表姐妹','舅父的女儿'],'mzn':['表姐妹','姨母的女儿'],'mjn':['表姐妹','姨母的女儿'],
+  'dd':['孙子','儿子的儿子'],'dn':['孙女','儿子的女儿'],'nd':['外孙','女儿的儿子'],'nn':['外孙女','女儿的女儿'],
+  'hf':['公公','丈夫的父亲'],'hm':['婆婆','丈夫的母亲'],'wf':['岳父','妻子的父亲'],'wm':['岳母','妻子的母亲'],
+  'hb':['大伯子','丈夫的哥哥'],'hs':['小叔子','丈夫的弟弟'],'hz':['大姑子','丈夫的姐姐'],'hj':['小姑子','丈夫的妹妹'],
+  'wb':['大舅子','妻子的哥哥'],'ws':['小舅子','妻子的弟弟'],'wz':['大姨子','妻子的姐姐'],'wj':['小姨子','妻子的妹妹'],
+  'ffb':['伯祖父','爷爷的哥哥'],'ffs':['叔祖父','爷爷的弟弟'],'ffz':['姑奶奶','爷爷的姐妹'],'ffj':['姑奶奶','爷爷的姐妹'],
+  'fff':['曾祖父','太爷爷'],'ffm':['曾祖母','太奶奶'],'fmf':['外曾祖父','太外公'],'fmm':['外曾祖母','太外婆'],
+  'mff':['外曾祖父','外公的父亲'],'mfm':['外曾祖母','外公的母亲'],'mmf':['外曾外祖父'],'mmm':['外曾外祖母'],
+  'ddd':['曾孙'],'nnn':['曾外孙']
+};
+var KIN_LABEL={f:'父亲',m:'母亲',b:'哥哥',s:'弟弟',z:'姐姐',j:'妹妹',h:'丈夫',w:'妻子',d:'儿子',n:'女儿'};
+var KIN_KEYS=[['f','父亲'],['m','母亲'],['b','哥哥'],['s','弟弟'],['z','姐姐'],['j','妹妹'],['h','丈夫'],['w','妻子'],['d','儿子'],['n','女儿']];
+function renderKinship(){
+  var grid=KIN_KEYS.map(function(k){return '<button data-k="'+k[0]+'">'+k[1]+'</button>';}).join('');
+  var presets=['ff','fm','fb','fs','fz','mb','mz','bd','zd','dd','nd','hf','wf','fbd','fzd','mbd'].map(function(p){
+    return '<button class="btn ghost sm" data-p="'+p+'">'+KIN[p][0]+'</button>';
+  }).join('');
+  return '<div class="card">'+
+    '<div class="kin-chain" id="kinChain"><span class="hint">从“我”开始，点击下面按钮依次选择关系</span></div>'+
+    '<div class="kin-result" id="kinResult"></div>'+
+    '<div class="kin-desc hint" id="kinDesc" style="margin-bottom:12px"></div>'+
+    '<div class="kin-grid">'+grid+'</div>'+
+    '<div class="row" style="justify-content:space-between;margin-bottom:10px">'+
+      '<span class="hint">常用称谓：</span><button class="btn ghost sm" id="kinClear">清空重选</button></div>'+
+    '<div class="kin-presets">'+presets+'</div>'+
+    '<p class="hint" style="margin-top:12px">提示：各地称谓有差异，结果仅供参考。</p></div>';
+}
+function initKinship(){
+  var chain=[];
+  function draw(){
+    var box=$('kinChain');
+    if(!chain.length){
+      box.innerHTML='<span class="kin-chip">我</span><span class="hint" style="margin-left:6px">点击下面按钮依次选择关系</span>';
+      $('kinResult').textContent='';
+      $('kinDesc').textContent='';
+      return;
+    }
+    var html='<span class="kin-chip">我</span>';
+    chain.forEach(function(c){html+='<span class="kin-arrow">›</span><span class="kin-chip">'+KIN_LABEL[c]+'</span>';});
+    box.innerHTML=html;
+    var key=chain.join('');
+    var info=KIN[key];
+    if(info){
+      $('kinResult').textContent=info[0];
+      $('kinDesc').textContent='即：'+info[1]+'。';
+    }else{
+      $('kinResult').textContent='未收录的称谓';
+      var desc=chain.map(function(c){return KIN_LABEL[c];}).join('的');
+      $('kinDesc').textContent='这是你的“'+desc+'”。各地叫法不同，可参考同类常见称谓。';
+    }
+  }
+  document.querySelectorAll('.kin-grid button').forEach(function(b){
+    b.addEventListener('click',function(){chain.push(b.dataset.k);draw();});
+  });
+  document.querySelectorAll('.kin-presets button').forEach(function(b){
+    b.addEventListener('click',function(){chain=b.dataset.p.split('');draw();});
+  });
+  $('kinClear').addEventListener('click',function(){chain=[];draw();});
+  draw();
+}
+
+/* ============ 文案查找 ============ */
+var COPY_DATA=[
+  ['励志','星光不问赶路人，时光不负有心人。'],['励志','乾坤未定，你我皆是黑马。'],
+  ['励志','所有的惊艳，都来自长久的努力。'],['励志','愿你以渺小启程，以伟大结束。'],
+  ['励志','熬过无人问津的日子，才有诗和远方。'],['励志','你只管努力，剩下的交给时间。'],
+  ['励志','心之所向，素履以往。'],['励志','但行好事，莫问前程。'],
+  ['爱情','山河远阔，人间烟火，无一是你，无一不是你。'],['爱情','初见乍欢，久处仍怦然。'],
+  ['爱情','海底月是天上月，眼前人是心上人。'],['爱情','我喜欢你，像风走了八千里，不问归期。'],
+  ['爱情','世间万物皆苦，你明目张胆的偏爱就是救赎。'],['爱情','我见众生皆草木，唯你是青山。'],
+  ['友情','岁月不改，情谊长存。'],['友情','朋友是星星，你不一定总能看见，但他们一直都在。'],
+  ['友情','有些人坐在一起就很开心。'],['友情','最好的关系，是有幸遇见，恰好合拍。'],
+  ['友情','时光不老，我们不散。'],
+  ['心情','万物皆有裂痕，那是光照进来的地方。'],['心情','生活明朗，万物可爱。'],
+  ['心情','今天也要好好吃饭，好好生活。'],['心情','慢慢来，会好的。'],
+  ['心情','愿你眼里有光，心中有爱。'],['心情','心简单，世界就简单。'],
+  ['祝福','生日快乐，岁岁平安。'],['祝福','愿你前程似锦，归来仍是少年。'],
+  ['祝福','祝你所求皆如愿，所行化坦途。'],['祝福','愿你平安喜乐，万事胜意。'],
+  ['祝福','新年快乐，万事顺遂。'],
+  ['生活','人间烟火气，最抚凡人心。'],['生活','唯有美食与爱不可辜负。'],
+  ['生活','生活是自己的，尽情装扮，尽情可爱。'],['生活','把日子过成诗，简单而精致。'],
+  ['生活','人间值得，未来可期。'],
+  ['励志','种一棵树最好的时间是十年前，其次是现在。'],['励志','越努力，越幸运。'],
+  ['励志','半山腰太挤，要去山顶看看。'],['励志','每一次低谷，都是为下一次登顶蓄力。'],
+  ['励志','路虽远，行则将至；事虽难，做则必成。'],['励志','与其临渊羡鱼，不如退而结网。'],
+  ['励志','不积跬步，无以至千里；不积小流，无以成江海。'],
+  ['爱情','白茶清欢无别事，我在等风也等你。'],['爱情','愿我如星君如月，夜夜流光相皎洁。'],
+  ['爱情','你是我绕过山河错落，才找到的人间烟火。'],['爱情','春风十里，不如你。'],
+  ['爱情','只愿君心似我心，定不负相思意。'],
+  ['友情','海内存知己，天涯若比邻。'],['友情','人生得一知己足矣，斯世当以同怀视之。'],
+  ['友情','真正的朋友，是在你落魄时依然站在你身边的人。'],['友情','我们各自忙碌，却彼此惦记。'],
+  ['心情','眼里有星辰，心中有山海。'],['心情','把情绪调成静音，把生活过成单曲循环。'],
+  ['心情','世界很大，开心最大。'],['心情','不念过往，不畏将来。'],
+  ['心情','允许一切发生，然后继续向前。'],
+  ['祝福','愿你岁岁常欢愉，年年皆胜意。'],['祝福','愿你所遇皆温柔，所行皆坦途。'],
+  ['祝福','祝心想事成，万事胜意。'],['祝福','愿你三冬暖，愿你春不寒。'],
+  ['祝福','愿时光能缓，故人不散。'],
+  ['生活','柴米油盐酱醋茶，一半烟火，一半清欢。'],['生活','慢一点，再慢一点，去感受生活的美好。'],
+  ['生活','保持热爱，奔赴山海。'],['生活','三餐四季，温暖有趣。'],
+  ['学习','学如逆水行舟，不进则退。'],['学习','读书破万卷，下笔如有神。'],
+  ['学习','黑发不知勤学早，白首方悔读书迟。'],['学习','纸上得来终觉浅，绝知此事要躬行。'],
+  ['学习','书山有路勤为径，学海无涯苦作舟。'],
+  ['哲理','人生如逆旅，我亦是行人。'],['哲理','世界上唯一不变的就是变化。'],
+  ['哲理','时间会告诉你，所有的失去都会以另一种方式归来。'],['哲理','与其抱怨黑暗，不如点亮一盏灯。']
+];
+function renderCopy(){
+  var cats=['全部','励志','爱情','友情','心情','祝福','生活','学习','哲理'];
+  return '<div class="card">'+
+    '<div class="row" style="margin-bottom:12px">'+
+      '<input class="input" id="copySearch" placeholder="输入关键词搜索，如：努力、时光……" style="flex:1;min-width:160px">'+
+      '<select class="input" id="copyCat">'+cats.map(function(c){return '<option>'+c+'</option>';}).join('')+'</select></div>'+
+    '<div class="grid" id="copyList"></div></div>';
+}
+function initCopy(){
+  function draw(){
+    var kw=$('copySearch').value.trim();
+    var cat=$('copyCat').value;
+    var list=COPY_DATA.filter(function(x){
+      var okCat=cat==='全部'||x[0]===cat;
+      var okKw=!kw||x[1].indexOf(kw)>-1;
+      return okCat&&okKw;
+    });
+    var box=$('copyList');box.innerHTML='';
+    if(!list.length){box.innerHTML='<p class="hint">没有找到相关文案。</p>';return;}
+    list.forEach(function(x){
+      var item=el('<div class="copy-item"><div style="flex:1"><div class="txt">'+x[1]+'</div></div>'+
+        '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">'+
+        '<span class="tag">'+x[0]+'</span><button class="btn ghost sm" data-act="copy">复制</button></div></div>');
+      item.querySelector('[data-act="copy"]').addEventListener('click',function(){copyText(x[1],this);});
+      box.appendChild(item);
+    });
+  }
+  $('copySearch').addEventListener('input',draw);
+  $('copyCat').addEventListener('change',draw);
+  draw();
+}
+
+/* ============ 字体下载 ============ */
+var FONTS=[
+  {name:'思源黑体 Noto Sans SC',css:'Noto Sans SC',src:'Google Fonts',url:'https://fonts.google.com/noto/specimen/Noto+Sans+SC',note:'最常用的免费商用黑体'},
+  {name:'思源宋体 Noto Serif SC',css:'Noto Serif SC',src:'Google Fonts',url:'https://fonts.google.com/noto/specimen/Noto+Serif+SC',note:'适合正文排版的宋体'},
+  {name:'站酷小薇 ZCOOL XiaoWei',css:'ZCOOL XiaoWei',src:'Google Fonts',url:'https://fonts.google.com/specimen/ZCOOL+XiaoWei',note:'文艺手写风格'},
+  {name:'站酷庆科黄油体',css:'ZCOOL QingKe HuangYou',src:'Google Fonts',url:'https://fonts.google.com/specimen/ZCOOL+QingKe+HuangYou',note:'圆润可爱的艺术字'},
+  {name:'马善政楷书 Ma Shan Zheng',css:'Ma Shan Zheng',src:'Google Fonts',url:'https://fonts.google.com/specimen/Ma+Shan+Zheng',note:'毛笔楷书风格'},
+  {name:'龙藏体 Long Cang',css:'Long Cang',src:'Google Fonts',url:'https://fonts.google.com/specimen/Long+Cang',note:'古朴书法风格'},
+  {name:'刘健毛草 Liu Jian Mao Cao',css:'Liu Jian Mao Cao',src:'Google Fonts',url:'https://fonts.google.com/specimen/Liu+Jian+Mao+Cao',note:'奔放草书风格'},
+  {name:'志忙行 Zhi Mang Xing',css:'Zhi Mang Xing',src:'Google Fonts',url:'https://fonts.google.com/specimen/Zhi+Mang+Xing',note:'现代手写风格'}
+];
+function renderFont(){
+  return '<div class="card">'+
+    '<div class="row" style="margin-bottom:14px">'+
+      '<input class="input" id="fontSample" value="生活工具箱 · 字体预览 123" style="flex:1;min-width:200px">'+
+    '</div>'+
+    '<div class="grid" id="fontList"></div>'+
+    '<div class="hint" style="margin-top:16px">更多免费商用中文字体下载渠道：'+
+      '<a class="link" href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a> · '+
+      '<a class="link" href="https://www.maoken.com" target="_blank" rel="noopener">猫啃网</a> · '+
+      '<a class="link" href="https://www.100font.com" target="_blank" rel="noopener">100font</a>'+
+      '<br>下载安装后请在电脑/手机上安装字体文件，并留意各字体的授权协议。</div></div>';
+}
+function initFont(){
+  function draw(){
+    var sample=$('fontSample').value||'字体预览';
+    var box=$('fontList');box.innerHTML='';
+    FONTS.forEach(function(f){
+      var item=el('<div class="font-item">'+
+        '<div class="font-preview" style="font-family:\''+f.css+'\',sans-serif">'+sample+'</div>'+
+        '<div style="min-width:180px"><b>'+f.name+'</b><div class="font-meta">'+f.note+'</div>'+
+        '<a class="link" href="'+f.url+'" target="_blank" rel="noopener">下载 →</a></div></div>');
+      box.appendChild(item);
+    });
+  }
+  $('fontSample').addEventListener('input',draw);
+  draw();
+}
+
+/* ============ 单位换算 ============ */
+var UNITS={
+  length:{name:'长度',base:'米 m',map:{'毫米 mm':0.001,'厘米 cm':0.01,'米 m':1,'千米 km':1000,'英寸 in':0.0254,'英尺 ft':0.3048,'码 yd':0.9144,'英里 mi':1609.344,'市尺':0.3333,'市寸':0.03333}},
+  weight:{name:'重量',base:'千克 kg',map:{'毫克 mg':0.000001,'克 g':0.001,'千克 kg':1,'吨 t':1000,'斤':0.5,'两':0.05,'盎司 oz':0.0283495,'磅 lb':0.453592}},
+  area:{name:'面积',base:'平方米 m²',map:{'平方厘米 cm²':0.0001,'平方米 m²':1,'公顷 ha':10000,'平方千米 km²':1000000,'亩':666.6667,'平方英尺 ft²':0.092903,'英亩 acre':4046.856}},
+  volume:{name:'体积',base:'升 L',map:{'毫升 mL':0.001,'升 L':1,'立方米 m³':1000,'加仑(美) gal':3.78541,'夸脱 qt':0.946353}},
+  speed:{name:'速度',base:'千米/时 km/h',map:{'米/秒 m/s':3.6,'千米/时 km/h':1,'英里/时 mph':1.60934,'节 kn':1.852}},
+  temperature:{name:'温度',base:'摄氏度 °C',special:true}
+};
+function renderUnit(){
+  var cats=Object.keys(UNITS).map(function(k){return '<option value="'+k+'">'+UNITS[k].name+'</option>';}).join('');
+  return '<div class="card" style="max-width:520px">'+
+    '<div class="grid">'+
+      '<select class="input" id="unitCat">'+cats+'</select>'+
+      '<div class="row"><input class="input" type="number" id="unitVal" value="1" style="flex:1"><span class="hint" id="unitFromLbl"></span></div>'+
+      '<select class="input" id="unitFrom"></select>'+
+      '<div class="row" style="align-items:center"><span style="font-size:22px">⇄</span></div>'+
+      '<div class="row"><div id="unitResult" style="font-size:24px;font-weight:700">—</div><span class="hint" id="unitToLbl"></span></div>'+
+      '<select class="input" id="unitTo"></select>'+
+    '</div></div>';
+}
+function initUnit(){
+  function fillSelects(){
+    var cat=UNITS[$('unitCat').value];
+    var opts='';
+    if(cat.special){
+      opts='<option>摄氏度 °C</option><option>华氏度 °F</option><option>开尔文 K</option>';
+    }else{
+      Object.keys(cat.map).forEach(function(k){opts+='<option>'+k+'</option>';});
+    }
+    $('unitFrom').innerHTML=opts;
+    $('unitTo').innerHTML=opts;
+    if(cat.special){$('unitTo').value='华氏度 °F';}
+    else{$('unitTo').selectedIndex=Math.min(1,$('unitTo').options.length-1);}
+    calc();
+  }
+  function calc(){
+    var cat=UNITS[$('unitCat').value];
+    var v=parseFloat($('unitVal').value);
+    if(isNaN(v)){ $('unitResult').textContent='—';return; }
+    var from=$('unitFrom').value,to=$('unitTo').value,out;
+    if(cat.special){
+      var c;
+      if(from.indexOf('华')>-1)c=(v-32)*5/9;
+      else if(from.indexOf('开')>-1)c=v-273.15;
+      else c=v;
+      if(to.indexOf('华')>-1)out=c*9/5+32;
+      else if(to.indexOf('开')>-1)out=c+273.15;
+      else out=c;
+    }else{
+      out=v*cat.map[from]/cat.map[to];
+    }
+    $('unitResult').textContent=fmtNum(out);
+    $('unitFromLbl').textContent=from;
+    $('unitToLbl').textContent=to;
+  }
+  $('unitCat').addEventListener('change',fillSelects);
+  $('unitVal').addEventListener('input',calc);
+  $('unitFrom').addEventListener('change',calc);
+  $('unitTo').addEventListener('change',calc);
+  fillSelects();
+}
+
+/* ============ 倒计时 ============ */
+function renderCountdown(){
+  return '<div class="card"><div class="row">'+
+    '<input class="input" id="cdTitle" placeholder="事件名称，如：期末考试">'+
+    '<input class="input" type="datetime-local" id="cdDate">'+
+    '<button class="btn" id="cdAdd">添加</button></div>'+
+    '<div class="grid" id="cdList" style="margin-top:14px"></div>'+
+    '<div class="card" style="margin-top:20px;background:#f7f9fd"><h3 style="font-size:15px;margin-bottom:6px">秒表</h3>'+
+      '<div class="stopwatch" id="swDisplay">00:00.00</div>'+
+      '<div class="row" style="justify-content:center">'+
+        '<button class="btn" id="swStart">开始</button>'+
+        '<button class="btn ghost" id="swPause">暂停</button>'+
+        '<button class="btn danger" id="swReset">归零</button></div></div></div>';
+}
+function initCountdown(){
+  var items=load('countdown',[]);
+  function save(){store('countdown',items);}
+  function draw(){
+    var box=$('cdList');box.innerHTML='';
+    if(!items.length){box.innerHTML='<p class="hint">还没有倒计时，添加一个吧。</p>';}
+    items.forEach(function(it,idx){
+      var diff=new Date(it.target)-new Date();
+      var past=diff<0;diff=Math.abs(diff);
+      var d=Math.floor(diff/86400000);
+      var h=Math.floor(diff%86400000/3600000);
+      var m=Math.floor(diff%3600000/60000);
+      var s=Math.floor(diff%60000/1000);
+      var item=el('<div class="cd-item"><div style="flex:1"><b>'+esc(it.title)+'</b>'+
+        '<div class="hint">'+new Date(it.target).toLocaleString()+'</div></div>'+
+        '<div class="cd-time">'+(past?'已过 ':'还剩 ')+d+'天 '+h+'时 '+m+'分 '+s+'秒</div>'+
+        '<button class="btn danger sm" data-i="'+idx+'">删除</button></div>');
+      item.querySelector('button').addEventListener('click',function(){
+        items.splice(+this.dataset.i,1);save();draw();
+      });
+      box.appendChild(item);
+    });
+  }
+  $('cdAdd').addEventListener('click',function(){
+    var title=$('cdTitle').value.trim()||'倒计时';
+    var date=$('cdDate').value;
+    if(!date){alert('请选择日期时间');return;}
+    items.push({id:Date.now(),title:title,target:new Date(date).toISOString()});
+    save();$('cdTitle').value='';draw();
+  });
+  var cdTimer=setInterval(draw,1000);addTimer(cdTimer);
+  draw();
+  // 秒表
+  var swState={running:false,base:0,start:0,elapsed:0};
+  function fmt(ms){var m=Math.floor(ms/60000);var s=Math.floor(ms%60000/1000);var c=Math.floor(ms%1000/10);function p(n){return (n<10?'0':'')+n;}return p(m)+':'+p(s)+'.'+p(c);}
+  function render(){ $('swDisplay').textContent=fmt(swState.elapsed); }
+  var swTimer=setInterval(function(){
+    if(swState.running){swState.elapsed=swState.base+(Date.now()-swState.start);render();}
+  },40);addTimer(swTimer);
+  $('swStart').addEventListener('click',function(){
+    if(swState.running)return;swState.running=true;swState.start=Date.now();
+  });
+  $('swPause').addEventListener('click',function(){
+    if(!swState.running)return;swState.base=swState.elapsed;swState.running=false;
+  });
+  $('swReset').addEventListener('click',function(){swState.running=false;swState.base=0;swState.elapsed=0;render();});
+  render();
+}
+
+/* ============ BMI ============ */
+function renderBmi(){
+  return '<div class="card" style="max-width:420px"><div class="grid">'+
+    '<div><label class="hint">身高（厘米）</label><input class="input" type="number" id="bmiH" value="170" style="width:100%"></div>'+
+    '<div><label class="hint">体重（千克）</label><input class="input" type="number" id="bmiW" value="60" style="width:100%"></div>'+
+    '<button class="btn" id="bmiCalc">计算</button>'+
+    '<div id="bmiResult" style="font-size:18px;font-weight:700;line-height:1.7"></div>'+
+  '</div></div>';
+}
+function initBmi(){
+  function calc(){
+    var h=parseFloat($('bmiH').value)/100,w=parseFloat($('bmiW').value);
+    if(!h||!w||h<=0||w<=0){$('bmiResult').textContent='请输入有效的身高体重。';return;}
+    var bmi=w/(h*h);
+    var level,color;
+    if(bmi<18.5){level='偏瘦';color='#0ea5e9';}
+    else if(bmi<24){level='正常';color='#16a34a';}
+    else if(bmi<28){level='超重';color='#d97706';}
+    else{level='肥胖';color='#dc2626';}
+    $('bmiResult').innerHTML='BMI = <span style="color:'+color+'">'+bmi.toFixed(1)+'</span>（'+level+'）'+
+      '<div class="hint" style="font-weight:400">参考：偏瘦 &lt;18.5 · 正常 18.5~23.9 · 超重 24~27.9 · 肥胖 ≥28（中国成人标准）</div>';
+  }
+  $('bmiCalc').addEventListener('click',calc);
+  $('bmiH').addEventListener('input',calc);
+  $('bmiW').addEventListener('input',calc);
+  calc();
+}
+
+/* ============ 抽签随机 ============ */
+function renderLucky(){
+  return '<div class="card" style="max-width:460px"><div class="grid">'+
+    '<div class="row"><input class="input" type="number" id="randMin" value="1" style="width:100px"><span>到</span>'+
+    '<input class="input" type="number" id="randMax" value="100" style="width:100px"><button class="btn" id="randGo">随机取数</button></div>'+
+    '<div id="randResult" style="font-size:34px;font-weight:700;text-align:center;padding:8px 0">—</div>'+
+    '<div class="row"><button class="btn ghost" id="coinGo">抛硬币</button>'+
+    '<div id="coinResult" style="font-size:20px;font-weight:700">—</div></div>'+
+    '<div class="row"><button class="btn ghost" id="diceGo">掷骰子</button>'+
+    '<div id="diceResult" style="font-size:28px;font-weight:700">—</div></div>'+
+  '</div></div>';
+}
+function initLucky(){
+  function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+  $('randGo').addEventListener('click',function(){
+    var a=parseInt($('randMin').value),b=parseInt($('randMax').value);
+    if(isNaN(a)||isNaN(b)||a>b){alert('请输入有效的范围');return;}
+    $('randResult').textContent=randInt(a,b);
+  });
+  $('coinGo').addEventListener('click',function(){$('coinResult').textContent=Math.random()<0.5?'正面 🪙':'反面';});
+  $('diceGo').addEventListener('click',function(){
+    var v=randInt(1,6);
+    $('diceResult').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][v-1]+' '+v;
+  });
+}
+
+/* ============ 文件转换 ============ */
+function renderConvert(){
+  var modes=['Base64 编码','Base64 解码','URL 编码','URL 解码','JSON 美化','JSON 压缩','CSV 转 JSON','JSON 转 CSV','转大写','转小写','首字母大写','时间戳转日期','日期转时间戳'];
+  return '<div class="card">'+
+    '<div class="row" style="margin-bottom:12px">'+
+      '<select class="input" id="convMode">'+modes.map(function(m){return '<option>'+m+'</option>';}).join('')+'</select>'+
+      '<button class="btn ghost sm" id="convFileBtn">读取文本文件</button>'+
+      '<input type="file" id="convFile" accept=".txt,.csv,.json,.md,.log" style="display:none">'+
+    '</div>'+
+    '<div class="grid" style="grid-template-columns:1fr 1fr">'+
+      '<div><div class="hint" style="margin-bottom:6px">输入</div><textarea id="convIn" class="input" rows="9" style="width:100%;resize:vertical"></textarea></div>'+
+      '<div><div class="hint" style="margin-bottom:6px">输出</div><textarea id="convOut" class="input" rows="9" style="width:100%;resize:vertical" readonly></textarea></div>'+
+    '</div>'+
+    '<div class="row" style="margin-top:12px">'+
+      '<button class="btn" id="convGo">转换</button>'+
+      '<button class="btn ghost" id="convCopy">复制结果</button>'+
+      '<button class="btn ghost" id="convDown">下载结果</button>'+
+    '</div>'+
+    '<p class="hint" style="margin-top:10px">支持文本类文件读取与结果下载；Base64 支持中文；CSV 以逗号分隔、首行为表头。</p></div>';
+}
+function initConvert(){
+  function b64e(s){return btoa(unescape(encodeURIComponent(s)));}
+  function b64d(s){return decodeURIComponent(escape(atob(s.trim())));}
+  function csvToJson(s){
+    var lines=s.split(/\r?\n/).filter(function(l){return l.trim();});
+    if(lines.length<2)return 'CSV 至少需要表头和一行数据';
+    var hdr=lines[0].split(',');
+    var out=lines.slice(1).map(function(l){var cols=l.split(',');var o={};hdr.forEach(function(h,i){o[h]=cols[i]===undefined?'':cols[i];});return o;});
+    return JSON.stringify(out,null,2);
+  }
+  function jsonToCsv(s){
+    var data=JSON.parse(s);
+    if(!Array.isArray(data)||!data.length)return 'JSON 需为非空数组';
+    var hdr=Object.keys(data[0]);
+    var rows=data.map(function(o){return hdr.map(function(h){var v=o[h]===undefined?'':String(o[h]);return v.indexOf(',')>-1?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');});
+    return [hdr.join(',')].concat(rows).join('\n');
+  }
+  function convert(){
+    var mode=$('convMode').value,s=$('convIn').value,out='';
+    try{
+      switch(mode){
+        case 'Base64 编码':out=b64e(s);break;
+        case 'Base64 解码':out=b64d(s);break;
+        case 'URL 编码':out=encodeURIComponent(s);break;
+        case 'URL 解码':out=decodeURIComponent(s);break;
+        case 'JSON 美化':out=JSON.stringify(JSON.parse(s),null,2);break;
+        case 'JSON 压缩':out=JSON.stringify(JSON.parse(s));break;
+        case 'CSV 转 JSON':out=csvToJson(s);break;
+        case 'JSON 转 CSV':out=jsonToCsv(s);break;
+        case '转大写':out=s.toUpperCase();break;
+        case '转小写':out=s.toLowerCase();break;
+        case '首字母大写':out=s.replace(/(^|[.!?]\s+|\s)([a-z])/g,function(m,p1,p2){return p1+p2.toUpperCase();});break;
+        case '时间戳转日期':{var n=parseInt(s.trim());if(!n){out='请输入数字时间戳';}else{var d=new Date(String(n).length>12?n:n*1000);out=d.toLocaleString()+'　（本地时间）　'+d.toISOString();}break;}
+        case '日期转时间戳':{var d=new Date(s.trim());if(isNaN(d.getTime())){out='无法解析该日期，请用如 2026-12-23 或 2026/12/23 10:00 的格式';}else{out='毫秒：'+d.getTime()+'\n秒：'+Math.floor(d.getTime()/1000);}break;}
+        default:out=s;
+      }
+    }catch(e){out='转换失败：'+(e&&e.message?e.message:'输入格式有误');}
+    $('convOut').value=out;
+  }
+  $('convGo').addEventListener('click',convert);
+  $('convCopy').addEventListener('click',function(){var v=$('convOut').value;if(!v){alert('没有可复制的结果');return;}copyText(v,this);});
+  $('convDown').addEventListener('click',function(){
+    var v=$('convOut').value;if(!v){alert('没有可下载的结果');return;}
+    var mode=$('convMode').value,ext='txt';
+    if(mode.indexOf('JSON')>-1)ext='json';
+    else if(mode.indexOf('CSV')>-1)ext='csv';
+    var blob=new Blob([v],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='result.'+ext;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  });
+  $('convFileBtn').addEventListener('click',function(){$('convFile').click();});
+  $('convFile').addEventListener('change',function(){
+    var f=this.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){$('convIn').value=r.result;};
+    r.readAsText(f);
+  });
+}
+
+/* ============ 贪吃蛇 ============ */
+function renderSnake(){
+  return '<div class="card" style="max-width:400px;margin:0 auto;text-align:center">'+
+    '<div class="row" style="justify-content:space-between;margin-bottom:10px">'+
+      '<div class="hint">得分 <b id="snakeScore">0</b></div>'+
+      '<button class="btn ghost sm" id="snakeStart">开始 / 重开</button></div>'+
+    '<div class="snake-wrap">'+
+      '<canvas id="snakeCanvas" class="snake-canvas" width="340" height="340"></canvas>'+
+      '<div class="snake-pad">'+
+        '<span></span><button data-dir="up">↑</button><span></span>'+
+        '<button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button>'+
+      '</div>'+
+    '</div>'+
+    '<p class="hint" style="margin-top:10px">方向键或按钮控制，吃到食物变长，撞墙或撞到自己结束。</p></div>';
+}
+function initSnake(){
+  var canvas=$('snakeCanvas'),ctx=canvas.getContext('2d');
+  var G=20,cell=Math.round(canvas.width/G);
+  var snake,dir,nextDir,food,score,timer,running;
+  function reset(){
+    snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    dir={x:1,y:0};nextDir={x:1,y:0};score=0;running=true;
+    $('snakeScore').textContent='0';
+    placeFood();draw();
+  }
+  function placeFood(){do{food={x:Math.floor(Math.random()*G),y:Math.floor(Math.random()*G)};}while(snake.some(function(s){return s.x===food.x&&s.y===food.y;}));}
+  function step(){
+    if(!running)return;
+    dir=nextDir;
+    var head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    if(head.x<0||head.x>=G||head.y<0||head.y>=G){running=false;draw();return;}
+    for(var si=0;si<snake.length-1;si++){if(snake[si].x===head.x&&snake[si].y===head.y){running=false;draw();return;}}
+    snake.unshift(head);
+    if(head.x===food.x&&head.y===food.y){score++;$('snakeScore').textContent=score;placeFood();}
+    else{snake.pop();}
+    draw();
+  }
+  function draw(){
+    ctx.fillStyle='#111827';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#f472b6';ctx.fillRect(food.x*cell,food.y*cell,cell-1,cell-1);
+    snake.forEach(function(s,i){ctx.fillStyle=i===0?'#4ade80':'#22c55e';ctx.fillRect(s.x*cell,s.y*cell,cell-1,cell-1);});
+    if(!running){ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('游戏结束，点「开始 / 重开」',canvas.width/2,canvas.height/2);}
+  }
+  function setDir(k){
+    var d={x:0,y:0};
+    if(k==='ArrowUp'||k==='w'||k==='W')d={x:0,y:-1};
+    else if(k==='ArrowDown'||k==='s'||k==='S')d={x:0,y:1};
+    else if(k==='ArrowLeft'||k==='a'||k==='A')d={x:-1,y:0};
+    else if(k==='ArrowRight'||k==='d'||k==='D')d={x:1,y:0};
+    if(d.x===-dir.x&&d.y===-dir.y)return;
+    nextDir=d;
+  }
+  window.__snakeKey=function(e){
+    var k=e.key;
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(k)>-1){e.preventDefault();setDir(k);}
+    else if(['w','a','s','d','W','A','S','D'].indexOf(k)>-1){setDir(k);}
+  };
+  function start(){if(timer)clearInterval(timer);timer=setInterval(step,120);addTimer(timer);}
+  document.querySelectorAll('.snake-pad button').forEach(function(b){b.addEventListener('click',function(){setDir(b.dataset.dir);});});
+  $('snakeStart').addEventListener('click',function(){reset();start();});
+  reset();start();
+}
+
+/* ============ 2048 ============ */
+function render2048(){
+  return '<div class="card" style="max-width:460px;margin:0 auto">'+
+    '<div class="row" style="justify-content:space-between;margin-bottom:12px">'+
+      '<div><div class="hint">分数</div><div id="g2048Score" style="font-size:28px;font-weight:700">0</div></div>'+
+      '<button class="btn ghost sm" id="g2048Reset">新游戏</button>'+
+    '</div>'+
+    '<div class="g2048-board" id="g2048Board"></div>'+
+    '<p class="hint" style="margin-top:12px">方向键或手指滑动合并相同数字，拼出 2048。</p>'+
+    '<div class="hint" id="g2048Msg" style="margin-top:4px;color:#e5534b"></div></div>';
+}
+function init2048(){
+  var N=4,board=[],score=0,over=false;
+  function empty(){var a=[];for(var i=0;i<N*N;i++)if(board[i]===0)a.push(i);return a;}
+  function add(){var e=empty();if(!e.length)return;var i=e[Math.floor(Math.random()*e.length)];board[i]=Math.random()<0.9?2:4;}
+  function reset(){board=[];for(var i=0;i<N*N;i++)board.push(0);score=0;over=false;add();add();draw();}
+  function draw(){
+    var box=$('g2048Board');box.innerHTML='';
+    board.forEach(function(v){
+      var c=el('<div class="g2048-cell'+(v?' v'+v:'')+'">'+(v||'')+'</div>');
+      box.appendChild(c);
+    });
+    $('g2048Score').textContent=score;
+    $('g2048Msg').textContent=over?'游戏结束，点“新游戏”再来一局。':(board.indexOf(2048)>-1?'🎉 恭喜拼出 2048！':'');
+  }
+  function slide(line){
+    var a=line.filter(function(v){return v;});
+    var gained=0;
+    for(var i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]=a[i]*2;gained+=a[i];a.splice(i+1,1);}}
+    while(a.length<N)a.push(0);
+    return {line:a,gained:gained};
+  }
+  function canMove(){
+    for(var i=0;i<N;i++)for(var j=0;j<N;j++){
+      var v=board[i*N+j];if(v===0)return true;
+      if(j+1<N&&board[i*N+j+1]===v)return true;
+      if(i+1<N&&board[(i+1)*N+j]===v)return true;
+    }
+    return false;
+  }
+  function move(dir){
+    if(over)return;
+    var before=board.slice(),gained=0,r,c,col,res,rev;
+    if(dir==='left'){for(r=0;r<N;r++){res=slide(board.slice(r*N,r*N+N));gained+=res.gained;for(c=0;c<N;c++)board[r*N+c]=res.line[c];}}
+    else if(dir==='right'){for(r=0;r<N;r++){res=slide(board.slice(r*N,r*N+N).reverse());gained+=res.gained;rev=res.line.reverse();for(c=0;c<N;c++)board[r*N+c]=rev[c];}}
+    else if(dir==='up'){for(c=0;c<N;c++){col=[];for(r=0;r<N;r++)col.push(board[r*N+c]);res=slide(col);gained+=res.gained;for(r=0;r<N;r++)board[r*N+c]=res.line[r];}}
+    else if(dir==='down'){for(c=0;c<N;c++){col=[];for(r=0;r<N;r++)col.push(board[r*N+c]);res=slide(col.reverse());gained+=res.gained;rev=res.line.reverse();for(r=0;r<N;r++)board[r*N+c]=rev[r];}}
+    score+=gained;
+    if(board.join()!==before.join()){add();draw();if(empty().length===0&&!canMove()){over=true;draw();}}
+  }
+  window.__g2048Key=function(e){
+    var k=e.key;
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(k)>-1){e.preventDefault();move(k==='ArrowLeft'?'left':k==='ArrowRight'?'right':k==='ArrowUp'?'up':'down');}
+  };
+  var gboard=$('g2048Board');
+  var touchStart=null;
+  gboard.addEventListener('touchstart',function(e){touchStart=e.touches[0];},{passive:true});
+  gboard.addEventListener('touchend',function(e){
+    if(!touchStart)return;
+    var t=e.changedTouches[0];
+    var dx=t.clientX-touchStart.clientX,dy=t.clientY-touchStart.clientY;
+    if(Math.abs(dx)<20&&Math.abs(dy)<20)return;
+    if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');else move(dy>0?'down':'up');
+    touchStart=null;
+  },{passive:true});
+  $('g2048Reset').addEventListener('click',reset);
+  reset();
+}
+
+/* ============ 扫雷 ============ */
+function renderMine(){
+  return '<div class="card" style="max-width:420px;margin:0 auto;text-align:center">'+
+    '<div class="row" style="justify-content:center;margin-bottom:10px">'+
+      '<span class="hint" id="mineStatus"></span>'+
+      '<button class="btn ghost sm" id="mineReset">重新开始</button></div>'+
+    '<div class="mine-board" id="mineBoard"></div>'+
+    '<p class="hint" style="margin-top:10px">左键点开格子，右键插旗；翻开所有非雷格即获胜。</p></div>';
+}
+function initMine(){
+  var R=9,C=9,M=10,grid=[],revealed=[],flagged=[],msg='';
+  function reset(){
+    grid=[];revealed=[];flagged=[];msg='';
+    for(var i=0;i<R*C;i++){grid.push(0);revealed.push(false);flagged.push(false);}
+    var n=0;while(n<M){var p=Math.floor(Math.random()*R*C);if(grid[p]===0){grid[p]=-1;n++;}}
+    for(var r=0;r<R;r++)for(var c=0;c<C;c++){if(grid[r*C+c]===-1)continue;var cnt=0;for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){var rr=r+dr,cc=c+dc;if(rr>=0&&rr<R&&cc>=0&&cc<C&&grid[rr*C+cc]===-1)cnt++;}grid[r*C+c]=cnt;}
+    draw();
+  }
+  function draw(){
+    var box=$('mineBoard');box.innerHTML='';
+    for(var r=0;r<R;r++)for(var c=0;c<C;c++){
+      var i=r*C+c;
+      var cell=el('<div class="mine-cell" data-i="'+i+'"></div>');
+      if(revealed[i]){
+        cell.classList.add('open');
+        if(grid[i]===-1){cell.classList.add('bomb');cell.textContent='💣';}
+        else if(grid[i]>0){cell.textContent=grid[i];cell.classList.add('n'+grid[i]);}
+      }else if(flagged[i]){cell.classList.add('flag');cell.textContent='🚩';}
+      box.appendChild(cell);
+    }
+    var flags=flagged.filter(function(b){return b;}).length;
+    $('mineStatus').textContent=msg||('剩余雷数：'+(M-flags));
+  }
+  function reveal(i){
+    if(msg||revealed[i]||flagged[i])return;
+    var q=[i];revealed[i]=true;
+    while(q.length){
+      var cur=q.shift(),r=Math.floor(cur/C),c=cur%C;
+      if(grid[cur]===-1){msg='💥 踩到地雷，游戏结束';for(var k=0;k<R*C;k++)if(grid[k]===-1)revealed[k]=true;draw();return;}
+      if(grid[cur]===0){
+        for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){
+          var rr=r+dr,cc=c+dc;if(rr<0||rr>=R||cc<0||cc>=C)continue;var ni=rr*C+cc;
+          if(!revealed[ni]&&!flagged[ni]){revealed[ni]=true;if(grid[ni]===0)q.push(ni);}
+        }
+      }
+    }
+    var opened=revealed.filter(function(b){return b;}).length;
+    if(opened===R*C-M){msg='🎉 恭喜，全部排雷成功！';}
+    draw();
+  }
+  $('mineBoard').addEventListener('click',function(e){var cell=e.target.closest('.mine-cell');if(cell)reveal(+cell.dataset.i);});
+  $('mineBoard').addEventListener('contextmenu',function(e){e.preventDefault();var cell=e.target.closest('.mine-cell');if(!cell||msg||revealed[+cell.dataset.i])return;flagged[+cell.dataset.i]=!flagged[+cell.dataset.i];draw();});
+  $('mineReset').addEventListener('click',reset);
+  reset();
+}
+
+/* ============ 启动 ============ */
+document.addEventListener('keydown',function(e){
+  if(!window.__calcPress)return;
+  var press=window.__calcPress;
+  if(e.key==='Enter'||e.key==='='){press('=');e.preventDefault();}
+  else if(e.key==='Backspace'){press('⌫');}
+  else if(e.key==='Escape'){press('C');}
+  else if(/[0-9.+\-*/()]/.test(e.key)){press(e.key==='*'?'×':e.key);}
+});
+document.addEventListener('keydown',function(e){
+  if(activeToolId==='game2048'&&window.__g2048Key){window.__g2048Key(e);}
+  else if(activeToolId==='snake'&&window.__snakeKey){window.__snakeKey(e);}
+});
+buildNav();
+openTool('calculator');
+</script>
+</body>
+</html>
